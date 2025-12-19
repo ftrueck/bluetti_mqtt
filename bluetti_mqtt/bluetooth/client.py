@@ -22,7 +22,6 @@ class BluetoothClient:
     RESPONSE_TIMEOUT = 5
     WRITE_UUID = '0000ff02-0000-1000-8000-00805f9b34fb'
     NOTIFY_UUID = '0000ff01-0000-1000-8000-00805f9b34fb'
-    DEVICE_NAME_UUID = '00002a00-0000-1000-8000-00805f9b34fb'
 
     name: Union[str, None]
     current_command: DeviceCommand
@@ -87,8 +86,7 @@ class BluetoothClient:
     async def _get_name(self):
         """Get device name, which can be parsed for type"""
         try:
-            name = await self.client.read_gatt_char(self.DEVICE_NAME_UUID)
-            self.name = name.decode('ascii')
+            self.name = self.client.name
             logging.info(f'Device {self.address} has name: {self.name}')
         except BleakError:
             logging.exception(f'Error retrieving device name {self.address}:')
