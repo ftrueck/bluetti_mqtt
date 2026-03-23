@@ -54,6 +54,20 @@ NORMAL_DEVICE_FIELDS = {
             'force_update': True,
         }
     ),
+    'ac_input_amperage': MqttFieldConfig(
+        type=MqttFieldType.NUMERIC,
+        setter=True,
+        advanced=False,
+        home_assistant_extra={
+            'name': 'AC Input Amperage',
+            'unit_of_measurement': 'A',
+            'device_class': 'current',
+            'icon': 'mdi:current-ac',
+            'min': 1,
+            'max': 20,
+            'step': 1,
+        }
+    ),
     'ac_output_power': MqttFieldConfig(
         type=MqttFieldType.NUMERIC,
         setter=False,
