@@ -15,6 +15,14 @@ class OutputMode(Enum):
 
 
 @unique
+class UpsMode(Enum):
+    CUSTOMIZED = 1
+    PV_PRIORITY = 2
+    STANDARD = 3
+    TIME_CONTROL = 4
+
+
+@unique
 class AutoSleepMode(Enum):
     THIRTY_SECONDS = 2
     ONE_MINUTE = 3
@@ -59,10 +67,17 @@ class AC200L(BluettiDevice):
         self.struct.add_decimal_array_field('cell_voltages', 105, 16, 2)
 
         # Controls
+        self.struct.add_enum_field('ups_mode', 3001, UpsMode)
         self.struct.add_uint_field('pack_num', 3006)
         self.struct.add_bool_field('ac_output_on', 3007)
         self.struct.add_bool_field('dc_output_on', 3008)
+        self.struct.add_uint_field('ac_input_amperage', 3019)  # AC input current (amps)
+        self.struct.add_bool_field('grid_charge_on', 3011)
+        self.struct.add_bool_field('time_control_on', 3013)
+        self.struct.add_uint_field('battery_range_start', 3015)
+        self.struct.add_uint_field('battery_range_end', 3016)
         # 3031-3033 is the current device time & date without a timezone
+        self.struct.add_bool_field('bluetooth_connected', 3036)
         self.struct.add_bool_field('power_off', 3060)
         self.struct.add_enum_field('auto_sleep_mode', 3061, AutoSleepMode)
 
